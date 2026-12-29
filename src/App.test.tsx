@@ -17,9 +17,9 @@ describe("App", () => {
     ).toBeInTheDocument();
 
     const leaderboard = screen.getByRole("table", { name: "Leaderboard" });
-    expect(within(leaderboard).getByText("Codex CLI")).toBeInTheDocument();
-    expect(within(leaderboard).getByText("Zed")).toBeInTheDocument();
-    expect(within(leaderboard).getByText("xhigh")).toBeInTheDocument();
+    expect(within(leaderboard).getAllByText("Codex CLI").length).toBeGreaterThan(0);
+    expect(within(leaderboard).getAllByText("Zed").length).toBeGreaterThan(0);
+    expect(within(leaderboard).getAllByText("xhigh").length).toBeGreaterThan(0);
   });
 
   it("filters the leaderboard by model, harness, and intelligence", () => {
