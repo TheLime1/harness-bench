@@ -64,7 +64,7 @@ Harness-Bench stores one normalized result per harness/model/benchmark run.
 | --- | --- |
 | Harness | Codex CLI, OpenCode, Zed, Aider, OpenHands |
 | Model | GPT-5.5, GPT-5.2, Claude Opus 4.7, GLM-4.7 |
-| Intelligence level | `none`, `minimal`, `low`, `medium`, `high`, `xhigh` |
+| Intelligence level | `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max` |
 | Benchmark | Terminal-Bench, SWE-bench Verified, Aider Polyglot |
 | Evidence | command, protocol, logs, predictions, trajectories |
 | Trust tier | `self_reported`, `artifact_complete`, `maintainer_verified` |

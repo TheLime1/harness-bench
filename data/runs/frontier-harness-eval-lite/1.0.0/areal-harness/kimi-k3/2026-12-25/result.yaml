@@ -1,0 +1,35 @@
+submittedAt: 2026-12-25T04:26:22Z
+submittedBy: IF007
+trustTier: artifact_complete
+harness:
+  id: areal-harness
+  version: "0.1.35"
+  config: >-
+    Linux x86-64 build f5a5ea56b10d using streaming Chat Completions.
+    Main requests used max effort and same-model context summaries used low effort.
+model:
+  id: kimi-k3
+  providerModelId: Kimi-K3
+  intelligenceLevel: max
+benchmark:
+  id: frontier-harness-eval-lite
+  version: "1.0.0"
+  split: frontier-harness-eval/frontier-harness-eval-lite
+metrics:
+  score: 0.93
+  taskCount: 25
+  costUsd: 44.18
+  totalTokens: 36595954
+execution:
+  mode: automated
+  protocol: >-
+    Harbor 0.28.0 ran all 25 tasks four times each in fresh offline Linux containers
+    with concurrency 3. All 100 grades came from a single job with zero trial retries.
+    The original submission documents the rules prompt, configuration and retry policy.
+artifacts:
+  url: https://github.com/frontier-harness-eval/arena/issues/131
+  logs: https://hub.harborframework.com/jobs/a73fd129-6ddf-4fb8-a1be-83b2c94933bd
+notes: >-
+  93 of 100 attempts passed. Each task has equal weight. The gateway recorded three pre-stream retries. Cost is the published estimate.
+  The timestamp records the original FrontierHarness submission.
+  Review: https://arena.frontierharness.org/review/#run-131

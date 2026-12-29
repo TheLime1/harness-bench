@@ -1,0 +1,7 @@
+id: areal-harness
+name: AReaL-Harness
+category: cli
+automation: automated
+openaiCompatible: true
+website: https://github.com/areal-project/AReaL-Harness
+summary: Open-source Rust coding agent with a headless CLI, native tools and context compaction.

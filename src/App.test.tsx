@@ -1,8 +1,8 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import siteData from "./generated/site-data.json";
 
 import App from "./App";
+import siteData from "./generated/site-data.json";
 
 describe("App", () => {
   it("renders the title, leaderboard, and footer", () => {
@@ -11,7 +11,6 @@ describe("App", () => {
     expect(
       screen.getByRole("heading", { name: "Harness-Bench" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent("THIS IS A MOCK DATA");
     expect(
       screen.getByRole("heading", { name: "Contribute a result" }),
     ).toBeInTheDocument();
@@ -51,6 +50,19 @@ describe("App", () => {
     });
     expect(within(leaderboard).getByText("Codex CLI")).toBeInTheDocument();
     expect(within(leaderboard).queryByText("Zed")).not.toBeInTheDocument();
+  });
+
+  it("keeps max effort distinct from xhigh", () => {
+    render(<App />);
+
+    fireEvent.change(screen.getByLabelText("Intelligence"), {
+      target: { value: "max" },
+    });
+    const table = within(screen.getByRole("table", { name: "Leaderboard" }));
+    expect(table.getAllByText("max")).toHaveLength(
+      siteData.runs.filter((run) => run.model.intelligenceLevel === "max").length,
+    );
+    expect(table.queryByText("xhigh")).not.toBeInTheDocument();
   });
 
   it("removes dead artifact action links while keeping static panels lean", () => {

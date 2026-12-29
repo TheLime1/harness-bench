@@ -69,7 +69,7 @@ notes: Optional context for reviewers.
 
 Manual IDE submissions should use `execution.mode: manual` and include `execution.protocol` instead of `execution.command`.
 
-Use `model.intelligenceLevel` to record the run's model effort or reasoning mode. Accepted values are `none`, `minimal`, `low`, `medium`, `high`, and `xhigh`.
+Use `model.intelligenceLevel` to record the run's model effort or reasoning mode. Accepted values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
 
 ## Review Checklist
 

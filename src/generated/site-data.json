@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-04T03:00:00.000Z",
+  "generatedAt": "2026-12-28T10:04:08Z",
   "harnesses": [
     {
       "id": "aider",
@@ -9,6 +9,15 @@
       "openaiCompatible": true,
       "website": "https://aider.chat/",
       "summary": "Pair-programming CLI harness with a long-running code editing benchmark culture."
+    },
+    {
+      "id": "areal-harness",
+      "name": "AReaL-Harness",
+      "category": "cli",
+      "automation": "automated",
+      "openaiCompatible": true,
+      "website": "https://github.com/areal-project/AReaL-Harness",
+      "summary": "Open-source Rust coding agent with a headless CLI, native tools and context compaction."
     },
     {
       "id": "cline",
@@ -83,6 +92,20 @@
       "providerModelId": "claude-opus-4.7"
     },
     {
+      "id": "deepseek-v4-1-flash-1017",
+      "name": "DeepSeek-V4.1-Flash-1017",
+      "provider": "DeepSeek",
+      "family": "DeepSeek",
+      "providerModelId": "DeepSeek-V4.1-Flash-1017"
+    },
+    {
+      "id": "deepseek-v4-1-flash-1214",
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "provider": "DeepSeek",
+      "family": "DeepSeek",
+      "providerModelId": "DeepSeek-V4.1-Flash-1214"
+    },
+    {
       "id": "deepseek-v4",
       "name": "DeepSeek V4",
       "provider": "DeepSeek",
@@ -111,6 +134,13 @@
       "providerModelId": "gpt-5.5"
     },
     {
+      "id": "kimi-k3",
+      "name": "Kimi-K3",
+      "provider": "Moonshot AI",
+      "family": "Kimi",
+      "providerModelId": "Kimi-K3"
+    },
+    {
       "id": "qwen3.8-27b",
       "name": "Qwen3.8-27B",
       "provider": "Qwen",
@@ -127,6 +157,15 @@
       "metricLabel": "Pass rate",
       "website": "https://github.com/Aider-AI/polyglot-benchmark",
       "description": "Multi-language code editing tasks adapted from Exercism language tracks."
+    },
+    {
+      "id": "frontier-harness-eval-lite",
+      "name": "FrontierHarness Eval Lite",
+      "version": "1.0.0",
+      "suite": "coding-agent",
+      "metricLabel": "Trial pass rate",
+      "website": "https://github.com/frontier-harness-eval/arena",
+      "description": "Mean per-task pass rate across 25 terminal tasks. These runs use four independent attempts per task."
     },
     {
       "id": "swe-bench-verified",
@@ -148,6 +187,112 @@
     }
   ],
   "runs": [
+    {
+      "id": "frontier-harness-eval-lite__1.0.0__areal-harness__deepseek-v4-1-flash-1214__2026-12-25",
+      "submittedAt": "2026-12-25T11:47:11Z",
+      "submittedBy": "IF007",
+      "trustTier": "artifact_complete",
+      "harness": {
+        "id": "areal-harness",
+        "version": "0.1.35",
+        "config": "Linux x86-64 build f5a5ea56b10d using streaming Chat Completions. Main requests used max effort and same-model context summaries used low effort."
+      },
+      "model": {
+        "id": "deepseek-v4-1-flash-1214",
+        "providerModelId": "DeepSeek-V4.1-Flash-1214",
+        "intelligenceLevel": "max"
+      },
+      "benchmark": {
+        "id": "frontier-harness-eval-lite",
+        "version": "1.0.0",
+        "split": "frontier-harness-eval/frontier-harness-eval-lite"
+      },
+      "metrics": {
+        "score": 0.95,
+        "taskCount": 25,
+        "costUsd": 7.85,
+        "totalTokens": 72538663
+      },
+      "execution": {
+        "mode": "automated",
+        "protocol": "Harbor 0.28.0 ran all 25 tasks four times each in fresh offline Linux containers with concurrency 3. All 100 grades came from a single job with zero trial retries. The original submission documents the rules prompt, configuration and retry policy."
+      },
+      "artifacts": {
+        "url": "https://github.com/frontier-harness-eval/arena/issues/132",
+        "logs": "https://hub.harborframework.com/jobs/9462d663-9be5-4073-a8d4-c67595ea6ed8"
+      },
+      "notes": "95 of 100 attempts passed. Each task has equal weight. The gateway recorded 352 pre-stream retries. Cost uses the published peak-rate estimate. The timestamp records the original FrontierHarness submission. Review: https://arena.frontierharness.org/review/#run-132"
+    },
+    {
+      "id": "frontier-harness-eval-lite__1.0.0__areal-harness__kimi-k3__2026-12-25",
+      "submittedAt": "2026-12-25T04:26:22Z",
+      "submittedBy": "IF007",
+      "trustTier": "artifact_complete",
+      "harness": {
+        "id": "areal-harness",
+        "version": "0.1.35",
+        "config": "Linux x86-64 build f5a5ea56b10d using streaming Chat Completions. Main requests used max effort and same-model context summaries used low effort."
+      },
+      "model": {
+        "id": "kimi-k3",
+        "providerModelId": "Kimi-K3",
+        "intelligenceLevel": "max"
+      },
+      "benchmark": {
+        "id": "frontier-harness-eval-lite",
+        "version": "1.0.0",
+        "split": "frontier-harness-eval/frontier-harness-eval-lite"
+      },
+      "metrics": {
+        "score": 0.93,
+        "taskCount": 25,
+        "costUsd": 44.18,
+        "totalTokens": 36595954
+      },
+      "execution": {
+        "mode": "automated",
+        "protocol": "Harbor 0.28.0 ran all 25 tasks four times each in fresh offline Linux containers with concurrency 3. All 100 grades came from a single job with zero trial retries. The original submission documents the rules prompt, configuration and retry policy."
+      },
+      "artifacts": {
+        "url": "https://github.com/frontier-harness-eval/arena/issues/131",
+        "logs": "https://hub.harborframework.com/jobs/a73fd129-6ddf-4fb8-a1be-83b2c94933bd"
+      },
+      "notes": "93 of 100 attempts passed. Each task has equal weight. The gateway recorded three pre-stream retries. Cost is the published estimate. The timestamp records the original FrontierHarness submission. Review: https://arena.frontierharness.org/review/#run-131"
+    },
+    {
+      "id": "frontier-harness-eval-lite__1.0.0__areal-harness__deepseek-v4-1-flash-1017__2026-12-28",
+      "submittedAt": "2026-12-28T10:04:08Z",
+      "submittedBy": "IF007",
+      "trustTier": "artifact_complete",
+      "harness": {
+        "id": "areal-harness",
+        "version": "0.1.35",
+        "config": "Linux x86-64 build f5a5ea56b10d using streaming Chat Completions. Main requests used max effort and same-model context summaries used low effort."
+      },
+      "model": {
+        "id": "deepseek-v4-1-flash-1017",
+        "providerModelId": "DeepSeek-V4.1-Flash-1017",
+        "intelligenceLevel": "max"
+      },
+      "benchmark": {
+        "id": "frontier-harness-eval-lite",
+        "version": "1.0.0",
+        "split": "frontier-harness-eval/frontier-harness-eval-lite"
+      },
+      "metrics": {
+        "score": 0.89,
+        "taskCount": 25
+      },
+      "execution": {
+        "mode": "automated",
+        "protocol": "Harbor 0.28.0 ran all 25 tasks four times each in fresh offline Linux containers with concurrency 3. All 100 grades came from a single job with zero trial retries. The original submission documents the rules prompt, configuration and retry policy."
+      },
+      "artifacts": {
+        "url": "https://github.com/frontier-harness-eval/arena/issues/138",
+        "logs": "https://hub.harborframework.com/jobs/6d4e91d6-f819-4c6d-bf2f-a050e2240ac8"
+      },
+      "notes": "89 of 100 attempts passed. Each task has equal weight. Ten model request retries occurred within one trial. Cost and token totals are omitted because usage coverage was incomplete. The timestamp records the original FrontierHarness submission. Review: https://arena.frontierharness.org/review/#run-138"
+    },
     {
       "id": "aider-polyglot__2026-05__aider__gpt-5.2__2026-04-18",
       "submittedAt": "2026-04-18T12:00:00.000Z",
@@ -373,10 +518,10 @@
     }
   ],
   "summary": {
-    "runCount": 6,
+    "runCount": 9,
     "verifiedRunCount": 1,
-    "harnessCount": 8,
-    "modelCount": 6,
-    "benchmarkCount": 3
+    "harnessCount": 9,
+    "modelCount": 9,
+    "benchmarkCount": 4
   }
 }
