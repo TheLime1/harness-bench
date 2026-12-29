@@ -73,6 +73,7 @@ const runSchema = z.object({
         "medium",
         "high",
         "xhigh",
+        "max",
       ]),
     }),
   benchmark: z.object({

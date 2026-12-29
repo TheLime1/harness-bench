@@ -1,0 +1,33 @@
+submittedAt: 2026-12-28T10:04:08Z
+submittedBy: IF007
+trustTier: artifact_complete
+harness:
+  id: areal-harness
+  version: "0.1.35"
+  config: >-
+    Linux x86-64 build f5a5ea56b10d using streaming Chat Completions.
+    Main requests used max effort and same-model context summaries used low effort.
+model:
+  id: deepseek-v4-1-flash-1017
+  providerModelId: DeepSeek-V4.1-Flash-1017
+  intelligenceLevel: max
+benchmark:
+  id: frontier-harness-eval-lite
+  version: "1.0.0"
+  split: frontier-harness-eval/frontier-harness-eval-lite
+metrics:
+  score: 0.89
+  taskCount: 25
+execution:
+  mode: automated
+  protocol: >-
+    Harbor 0.28.0 ran all 25 tasks four times each in fresh offline Linux containers
+    with concurrency 3. All 100 grades came from a single job with zero trial retries.
+    The original submission documents the rules prompt, configuration and retry policy.
+artifacts:
+  url: https://github.com/frontier-harness-eval/arena/issues/138
+  logs: https://hub.harborframework.com/jobs/6d4e91d6-f819-4c6d-bf2f-a050e2240ac8
+notes: >-
+  89 of 100 attempts passed. Each task has equal weight. Ten model request retries occurred within one trial. Cost and token totals are omitted because usage coverage was incomplete.
+  The timestamp records the original FrontierHarness submission.
+  Review: https://arena.frontierharness.org/review/#run-138

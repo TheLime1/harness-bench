@@ -30,6 +30,7 @@ const intelligenceOrder: IntelligenceLevel[] = [
   "medium",
   "high",
   "xhigh",
+  "max",
 ];
 
 const initialFilters: LeaderboardFilters = {

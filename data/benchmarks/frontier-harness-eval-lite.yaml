@@ -1,0 +1,7 @@
+id: frontier-harness-eval-lite
+name: FrontierHarness Eval Lite
+version: "1.0.0"
+suite: coding-agent
+metricLabel: Trial pass rate
+website: https://github.com/frontier-harness-eval/arena
+description: Mean per-task pass rate across 25 terminal tasks. These runs use four independent attempts per task.

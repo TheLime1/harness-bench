@@ -15,7 +15,8 @@ export type IntelligenceLevel =
   | "low"
   | "medium"
   | "high"
-  | "xhigh";
+  | "xhigh"
+  | "max";
 
 export interface Harness {
   id: string;
