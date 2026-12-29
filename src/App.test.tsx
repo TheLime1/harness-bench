@@ -11,7 +11,6 @@ describe("App", () => {
     expect(
       screen.getByRole("heading", { name: "Harness-Bench" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent("THIS IS A MOCK DATA");
     expect(
       screen.getByRole("heading", { name: "Contribute a result" }),
     ).toBeInTheDocument();

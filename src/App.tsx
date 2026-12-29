@@ -91,11 +91,7 @@ function App() {
     };
 
   return (
-    <>
-      <div className="mock-data-banner" role="status">
-        THIS IS A MOCK DATA
-      </div>
-      <main className="app-shell">
+    <main className="app-shell">
       <header className="page-title" aria-labelledby="page-title">
         <h1 id="page-title">Harness-Bench</h1>
         <p>
@@ -235,8 +231,7 @@ function App() {
           Contribution guide
         </a>
       </footer>
-      </main>
-    </>
+    </main>
   );
 }
 
